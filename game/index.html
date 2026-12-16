@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Seven Shifts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p id="level-sub">Spot the shifts between the twin paintings</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat" id="stat-level">
+        <span class="stat-label">Level</span>
+        <strong id="level-name">1 · Sunrise Harbor</strong>
+      </div>
+      <div class="stat remain-stat">
+        <span class="stat-label">Still hiding</span>
+        <strong><span id="remain-count">5</span> <small id="remain-of">of 5</small></strong>
+        <div id="pips" aria-hidden="true"></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <strong id="time-text">1:50</strong>
+        <div class="time-bar"><div id="time-fill"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <strong id="score-text">0</strong>
+        <small id="combo-text" class="combo"></small>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Mistakes</span>
+        <strong id="mistake-text">○○○○○○</strong>
+        <small id="mistake-note">6 ends the level</small>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" class="btn gold" title="Reveal one hiding shift (H)">✦ Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" class="btn" title="Magnifying lens (Z)">⌕ Lens</button>
+      <button id="btn-pause" class="btn" title="Pause (P)">❚❚</button>
+      <button id="btn-restart" class="btn" title="Restart level (R)">↻</button>
+      <button id="btn-sound" class="btn" title="Sound on/off (M)">♪</button>
+      <button id="btn-menu" class="btn" title="Level menu (Esc)">☰ Menu</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-hint">click either painting</span></figcaption>
+      <div class="canvas-shell" id="shell-left">
+        <canvas id="cv-left" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">
+      <span id="versus-count">5</span>
+      <small>to find</small>
+    </div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">The twin</span><span class="panel-hint">something shifted…</span></figcaption>
+      <div class="canvas-shell" id="shell-right">
+        <canvas id="cv-right" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <canvas id="lens" width="190" height="190" hidden></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <section id="overlay" hidden>
+      <div class="card" id="overlay-card"></div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span><b>Mouse</b> click a difference in either painting</span>
+    <span><b>Arrows + Enter</b> keyboard aim · <b>Tab</b> switch painting</span>
+    <span><b>H</b> hint · <b>Z</b> lens · <b>P</b> pause · <b>R</b> restart</span>
+    <span class="foot-note">Wrong clicks cost 5 seconds. Fast finds build a combo.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
